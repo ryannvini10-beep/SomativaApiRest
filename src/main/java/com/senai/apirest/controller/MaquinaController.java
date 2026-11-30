@@ -40,10 +40,7 @@ public class MaquinaController {
     }
 
     // Endpoints globais do sistema
-    @GetMapping("/api")
-    public ResponseEntity<String> home() {
-        return ResponseEntity.ok("Bem-vindo ao sistema de monitoramento de máquinas industriais - CloudTech Solutions");
-    }
+   
 
     @GetMapping("/status")
     public ResponseEntity status() {
