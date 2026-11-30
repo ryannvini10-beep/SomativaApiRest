@@ -24,7 +24,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-          cache-dependency-path: apirest/pom.xml
+          cache-dependency-path: pom.xml
 
       - name: Executar testes e empacotar
         run: mvn -B clean package
@@ -33,5 +33,5 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: apirest
-          path: apirest/target/*.jar
+          path: target/*.jar
           if-no-files-found: error
