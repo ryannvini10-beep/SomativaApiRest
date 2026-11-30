@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import jakarta.annotation.PostConstruct;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,6 +25,19 @@ public class MaquinaController {
 
     private static final List<Maquina> listaMaquinas = new ArrayList<>();
     private static Long idCounter = 1L;
+
+    // Pré-cadastra a máquina ao iniciar a aplicação
+    @PostConstruct
+    public void init() {
+        Maquina maquinaInicial = new Maquina();
+        maquinaInicial.setId(idCounter++);
+        maquinaInicial.setTipo("Torno CNC");
+        maquinaInicial.setConsumoEnergiaKw(15.5);
+        maquinaInicial.setHorarioAcionamento("2026-11-23T08:00:00");
+        maquinaInicial.setQuantidadePecasProduzidas(120);
+        
+        listaMaquinas.add(maquinaInicial);
+    }
 
     // Endpoints globais do sistema
     @GetMapping("/")

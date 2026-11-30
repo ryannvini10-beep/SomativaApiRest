@@ -5,12 +5,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-
-import com.senai.apirest.controller.MaquinaController;
-
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.senai.apirest.controller.MaquinaController;
 
 @WebMvcTest(MaquinaController.class)
 public class MaquinaControllerTest {
@@ -36,6 +35,6 @@ public class MaquinaControllerTest {
         mockMvc.perform(post("/api/maquinas")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(jsonBody))
-                .andExpect(status().isOk());
+                .andExpect(status().isCreated()); // Corrigido de isOk() para isCreated() (201)
     }
 }
