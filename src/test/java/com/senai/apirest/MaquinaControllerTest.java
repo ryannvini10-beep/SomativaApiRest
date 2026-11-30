@@ -26,11 +26,7 @@ public class MaquinaControllerTest {
     @Test
     public void deveCriarMaquinaComSucesso() throws Exception {
         String jsonBody = "{" +
-                "\"tipo\": \"Torno CNC\"," +
-                "\"consumoEnergiaKw\": 15.5," +
-                "\"horarioAcionamento\": \"2026-11-23T08:00:00\"," +
-                "\"quantidadePecasProduzidas\": 120" +
-                "}";
+             
 
         mockMvc.perform(post("/api/maquinas")
                 .contentType(MediaType.APPLICATION_JSON)
